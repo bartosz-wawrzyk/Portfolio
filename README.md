@@ -1,24 +1,22 @@
-# 👨‍💻 Bartosz Wawrzyk | Software Engineer Portfolio
+# 👨‍💻 Bartosz Wawrzyk | Data & Backend Engineer Portfolio
 
 [![Portfolio Live](https://img.shields.io/badge/Live_Website-View_Now-success?style=for-the-badge)](https://bartosz-wawrzyk.github.io/Portfolio/)
-[![React](https://img.shields.io/badge/React-Vite-blue?style=for-the-badge&logo=react)](https://reactjs.org/)
+[![Python](https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python)](https://www.python.org/)
+[![SQL](https://img.shields.io/badge/SQL-PostgreSQL%20%7C%20MSSQL-blue?style=for-the-badge&logo=postgresql)](https://www.postgresql.org/)
 
-A high-performance Single Page Application (SPA) serving as my interactive resume and project showcase. It highlights my transition from maintaining mission-critical enterprise legacy systems to architecting modern, scalable Fullstack applications.
+My personal portfolio website and project showcase. It highlights my transition from managing enterprise SQL legacy systems to architecting modern, data-focused backend applications and AI-driven systems.
 
 ## 🎯 Value Proposition
-I bridge the gap between **data integrity** (honed through enterprise SQL/legacy maintenance) and **modern delivery** (Python, FastAPI, React). I build software that not only looks good but runs predictably in production environments.
+I leverage my core experience in data integrity, query optimization, and enterprise database administration (MS SQL, PostgreSQL) to build scalable, production-ready backend architectures using Python. 
 
 ## 🛠 Technical Arsenal
-* **Frontend:** React.js, Vite, Styled Components
-* **Backend:** Python (FastAPI), REST APIs architecture
-* **Data & Infrastructure:** PostgreSQL, MS SQL Server, Docker, Git, CI/CD
-* **Legacy/Deep Tech:** Pascal, C++, Advanced Data Analysis (Pandas, Jupyter)
+* **Backend:** Python (FastAPI, SQLModel, SQLAlchemy), REST APIs
+* **Data & Databases:** PostgreSQL, MS SQL Server, Vector Databases (`pgvector`)
+* **Infrastructure & Tools:** Docker, Git, Linux, CI/CD
+* **Academic/Analytical:** Data Science (MSc), Advanced Data Analysis (Pandas)
 
-## 🚀 Local Deployment
-```bash
-git clone [https://github.com/bartosz-wawrzyk/Portfolio.git](https://github.com/bartosz-wawrzyk/Portfolio.git)
-cd Portfolio
-npm install
-npm run dev
-```
-Open http://localhost:5173 in your browser
+## 📂 Featured Engineering Projects
+Looking for actual source code and system architecture? Please visit my core backend repositories:
+* [AI-Driven Metadata Catalog](https://github.com/bartosz-wawrzyk) — Enterprise-grade metadata extraction and semantic search system.
+* [Domator - Home Financial Engine](https://github.com/bartosz-wawrzyk/domator-backend) — High-performance backend analytical engine built with FastAPI.
+* [Wedding planner](https://github.com/bartosz-wawrzyk/wedding-planner) — Multi-tenant wedding planning platform featuring automated guest CRM and real-time financial ledger tracking.

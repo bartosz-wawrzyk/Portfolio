@@ -5,9 +5,11 @@ const Hero = () => {
   return (
     <Section id="hero">
       <Content>
-        <Headline>Software Engineer | SQL, Python & React</Headline>
+        <Headline>Data &amp; Backend Engineer | AI Integration Specialist</Headline>
         <SubHeadline>
-          I leverage my robust background in maintaining and optimizing enterprise SQL legacy systems to architect modern, scalable Fullstack applications. My production-ready projects, like <strong>Domator</strong>, are built with Python, FastAPI, and React.												   
+          I specialize in data engineering, relational database optimization (PostgreSQL, MS SQL), 
+          and building high-performance data pipelines in Python. Leveraging my background in Data Science, 
+          I integrate <strong>LLM models</strong> and architect robust <strong>Retrieval-Augmented Generation (RAG)</strong> systems.
         </SubHeadline>
         <CTAContainer>
           <CTAButton onClick={() => scrollToSection("projects")}>
@@ -18,6 +20,7 @@ const Hero = () => {
               href="https://github.com/bartosz-wawrzyk"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub Profile"
             >
               <FaGithub size={24} />
             </a>
@@ -25,6 +28,7 @@ const Hero = () => {
               href="https://linkedin.com/in/bartosz-wawrzyk"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
             >
               <FaLinkedin size={24} />
             </a>
@@ -59,26 +63,39 @@ const Section = styled.section`
 `;
 
 const Content = styled.div`
-  max-width: 700px;
+  /* Poszerzenie kontenera, aby dać odpowiedni bufor dla jednoliniowego tekstu */
+  max-width: 900px;
   text-align: center;
 `;
 
 const Headline = styled.h1`
-  font-size: 2.5rem;
+  /* Clamp zapewnia płynne skalowanie fontu: min 1.8rem, preferowane 2.2vw, max 2.3rem */
+  font-size: clamp(1.8rem, 2.2vw, 2.3rem);
   font-weight: 700;
   margin-bottom: 1rem;
   font-family: ${({ theme }) => theme.fonts.main};
   color: ${({ theme }) => theme.colors.textPrimary};
+  
+  /* Wymuszenie braku zawijania tekstu na ekranach desktopowych */
+  white-space: nowrap;
 
   @media (max-width: 768px) {
-    font-size: 1.8rem;
+    /* Przywrócenie domyślnego zawijania na urządzeniach mobilnych z uwagi na czytelność (a11y) */
+    white-space: normal;
+    font-size: 1.6rem;
   }
 `;
 
 const SubHeadline = styled.p`
   font-size: 1.1rem;
+  line-height: 1.6;
   margin-bottom: 2rem;
   color: ${({ theme }) => theme.colors.textSecondary};
+
+  strong {
+    color: ${({ theme }) => theme.colors.textPrimary};
+    font-weight: 600;
+  }
 
   @media (max-width: 768px) {
     font-size: 1rem;
