@@ -1,50 +1,69 @@
 import React from "react";
 import styled from "styled-components";
 
-/**
- * Encapsulated experience dataset.
- * Isolated from component render loop to ensure pure functional execution.
- */
-const experienceData = [
+const EXPERIENCE_DATA = [
   {
-    id: "exp-korelacja-l2-l3",
-    role: "Implementation & Support Engineer (L2/L3)",
+    id: "exp-korelacja",
+    role: "Implementation & Support Engineer (SQL Focus)",
     company: "Korelacja - Systemy Informatyczne Sp. z o.o.",
     period: "08.2023 - Present",
     responsibilities: [
-      "Architected, modified, and maintained enterprise business reports for HR and payroll modules using SQL (MS SQL Server, PostgreSQL) and Pascal scripting.",
-      "Engineered complex aggregation queries, stored procedures, and database functions to extract and manipulate sensitive financial and payroll data securely.",
-      "Installed, configured, and administered MS SQL Server environments across client infrastructure, ensuring high availability and optimal performance.",
-      "Diagnosed and resolved network communication issues between application and database tiers, while debugging runtime exceptions in desktop environments.",
-      "Executed functional and integration testing for desktop and web applications, verifying UI data integrity against real-time relational database states.",
-      "Led end-to-end client implementations, technical onboarding, and high-level consulting regarding HR/payroll system configurations and business logic."
-    ]
-  }
+      {
+        id: "resp-1",
+        text: "Engineered complex SQL aggregation queries, stored procedures, and database functions (MS SQL Server, PostgreSQL) for enterprise HR and payroll modules.",
+      },
+      {
+        id: "resp-2",
+        text: "Configured and administered MS SQL Server instances across client environments, ensuring optimal query performance and data availability.",
+      },
+      {
+        id: "resp-3",
+        text: "Executed end-to-end integration testing and data validation, verifying UI data integrity against real-time relational database states.",
+      },
+      {
+        id: "resp-4",
+        text: "Diagnosed and resolved L2/L3 application-database communication issues and runtime exceptions in desktop and web environments.",
+      },
+      {
+        id: "resp-5",
+        text: "Led technical client implementations, configuring complex business logic and database parameters based on client requirements.",
+      },
+    ],
+  },
 ];
 
-/**
- * Experience component rendering a chronological timeline of professional engineering roles.
- */
+const ExperienceCard = ({ role, company, period, responsibilities }) => {
+  return (
+    <TimelineItem>
+      <TimelinePeriod>{period}</TimelinePeriod>
+      <TimelineContent>
+        <Role>{role}</Role>
+        <Company>{company}</Company>
+        <Responsibilities>
+          {responsibilities.map((item) => (
+            <li key={item.id}>{item.text}</li>
+          ))}
+        </Responsibilities>
+      </TimelineContent>
+    </TimelineItem>
+  );
+};
+
 const Experience = () => {
   return (
-    <Section id="experience" aria-label="Work Experience">
+    <Section id="experience" aria-label="Work Experience Section">
       <SectionTitle>Experience</SectionTitle>
-      <Timeline>
-        {experienceData.map((exp) => (
-          <TimelineItem key={exp.id}>
-            <TimelinePeriod>{exp.period}</TimelinePeriod>
-            <TimelineContent>
-              <Role>{exp.role}</Role>
-              <Company>{exp.company}</Company>
-              <Responsibilities>
-                {exp.responsibilities.map((item, index) => (
-                  <li key={`${exp.id}-resp-${index}`}>{item}</li>
-                ))}
-              </Responsibilities>
-            </TimelineContent>
-          </TimelineItem>
+      <TimelineRoleList role="list" aria-label="Professional Experience Timeline">
+        {EXPERIENCE_DATA.map((exp) => (
+          <ExperienceCard
+            key={exp.id}
+            role={exp.role}
+            company={exp.company}
+            period={exp.period}
+            responsibilities={exp.responsibilities}
+          />
         ))}
-      </Timeline>
+      </TimelineRoleList>
     </Section>
   );
 };
@@ -52,7 +71,7 @@ const Experience = () => {
 export default Experience;
 
 /* ==========================================================================
-   Styled Components
+   Styled Components (Atomic UI Design System)
    ========================================================================== */
 
 const Section = styled.section`
@@ -68,7 +87,9 @@ const SectionTitle = styled.h2`
   color: ${({ theme }) => theme.colors.textPrimary};
 `;
 
-const Timeline = styled.div`
+const TimelineRoleList = styled.ol`
+  list-style: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
@@ -76,8 +97,9 @@ const Timeline = styled.div`
   max-width: 900px;
   margin: 0 auto;
 
+  /* Pionowa linia reprezentująca ciągłość osi czasu */
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     left: 10px;
     top: 0;
@@ -88,15 +110,16 @@ const Timeline = styled.div`
   }
 `;
 
-const TimelineItem = styled.div`
+const TimelineItem = styled.li`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   position: relative;
   padding-left: 2.5rem;
 
+  /* Punkt na osi czasu z właściwym przesunięciem */
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     left: 3px;
     top: 0.35rem;

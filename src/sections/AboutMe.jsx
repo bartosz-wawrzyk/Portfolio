@@ -1,44 +1,58 @@
+import React from "react";
 import styled from "styled-components";
 
-/**
- * AboutMe component showcasing background, core engineering domain, 
- * technical stack, and education.
- */
+const educationHistory = [
+  {
+    id: "msc-data-science",
+    degree: "Master of Science (MSc)",
+    institution: "Cracow University of Technology",
+    field: "Data Science",
+    period: "2023–2025",
+  },
+  {
+    id: "beng-computer-science",
+    degree: "Bachelor of Engineering (BEng)",
+    institution: "Kielce University of Technology",
+    field: "Computer Science",
+    period: "2019–2023",
+  },
+];
+
 const AboutMe = () => {
   return (
     <Section id="about">
       <SectionTitle>About Me</SectionTitle>
+      
       <Content>
         <Paragraph>
-          I am a Data and Backend Engineer who bridges the gap between maintaining mission-critical enterprise systems and implementing modern data engineering solutions. My professional journey began in complex HR and payroll environments, where data consistency and transactional integrity were non-negotiable priorities.
+          I am an Implementation Engineer specializing in relational databases and data engineering. 
+          My daily work revolves around HR and payroll systems, where maintaining strict transactional 
+          integrity and data consistency across client environments is essential.
         </Paragraph>
 
         <Paragraph>
-          In my daily engineering role, I focus on advanced relational database optimization (MS SQL, PostgreSQL), query execution plan analysis, and Tier 3 (L3) performance troubleshooting. Working with legacy systems in C++ and Pascal gave me a deep, fundamental understanding of technical debt and how to architect systems built to withstand software aging.
+          Through my experience with client implementations, technical support, and software testing, 
+          I gained a deep practical understanding of how real-world enterprise applications interact 
+          with database backends. My main technical drive lies in writing complex SQL logic, stored 
+          procedures, and optimizing queries in MS SQL Server and PostgreSQL.
         </Paragraph>
 
         <Paragraph>
-          Currently, I architect scalable ETL/ELT data pipelines and robust backend services using Python (FastAPI, SQLModel). Combining a pragmatic engineering approach with an academic background in Data Science (MSc), I integrate vector databases and Large Language Model (LLM) solutions into production-ready architectures.
+          Holding a Master of Science degree in Data Science, I am focused on shifting my career fully 
+          towards dedicated Database Development and Business Intelligence (Power BI), leveraging my 
+          backend SQL background to deliver high-value data analytics.
         </Paragraph>
 
         <EducationSection>
-          <IntroText>
-            My academic foundation reinforces my hands-on data and backend engineering skill set:
-          </IntroText>
-
+          <IntroText>Academic Background:</IntroText>
           <EducationList>
-            <li>
-              <strong>Master of Science (MSc):</strong> Cracow University of Technology, Field: Data Science (2023–2025)
-            </li>
-            <li>
-              <strong>Bachelor of Engineering (BEng):</strong> Kielce University of Technology, Field: Computer Science, Specialization: Information Systems (2019–2023)
-            </li>
+            {educationHistory.map(({ id, degree, institution, field, period }) => (
+              <li key={id}>
+                <strong>{degree}:</strong> {institution}, Field: {field} ({period})
+              </li>
+            ))}
           </EducationList>
         </EducationSection>
-
-        <Paragraph>
-          Across all my professional engagements, I prioritize clean architecture, predictable data flows, and long-term system stability over short-lived technology trends. My goal is always to deliver software that is robust, scalable, and tailored to real business challenges.
-        </Paragraph>
       </Content>
     </Section>
   );
@@ -95,6 +109,7 @@ const IntroText = styled.p`
   line-height: 1.6;
   color: ${({ theme }) => theme.colors.textSecondary};
   margin: 0;
+  font-weight: 500;
 `;
 
 const EducationList = styled.ul`

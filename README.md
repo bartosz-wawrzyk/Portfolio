@@ -1,22 +1,37 @@
-# 👨‍💻 Bartosz Wawrzyk | Data & Backend Engineer Portfolio
+# 👨‍💻 Bartosz Wawrzyk | SQL & BI Developer Portfolio
 
 [![Portfolio Live](https://img.shields.io/badge/Live_Website-View_Now-success?style=for-the-badge)](https://bartosz-wawrzyk.github.io/Portfolio/)
-[![Python](https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python)](https://www.python.org/)
-[![SQL](https://img.shields.io/badge/SQL-PostgreSQL%20%7C%20MSSQL-blue?style=for-the-badge&logo=postgresql)](https://www.postgresql.org/)
+[![SQL](https://img.shields.io/badge/SQL-MSSQL%20%7C%20PostgreSQL-blue?style=for-the-badge&logo=microsoftsqlserver)](https://www.microsoft.com/sql-server)
+[![Power BI](https://img.shields.io/badge/Power_BI-DAX%20%7C%20PowerQuery-yellow?style=for-the-badge&logo=powerbi)](https://powerbi.microsoft.com/)
+[![Python](https://img.shields.io/badge/Python-Data_Processing-blue?style=for-the-badge&logo=python)](https://www.python.org/)
 
-My personal portfolio website and project showcase. It highlights my transition from managing enterprise SQL legacy systems to architecting modern, data-focused backend applications and AI-driven systems.
+Personal engineering portfolio and showcase of enterprise data solutions. Focused on high-performance relational database systems, advanced query tuning, BI reporting, and automated ETL/ELT pipelines.
+
+---
 
 ## 🎯 Value Proposition
-I leverage my core experience in data integrity, query optimization, and enterprise database administration (MS SQL, PostgreSQL) to build scalable, production-ready backend architectures using Python. 
+I bridge the gap between complex relational databases and business actionable insights. Leveraging extensive commercial experience in enterprise database management (MS SQL Server, PostgreSQL), I design optimized T-SQL/PL-pgSQL routines, architect robust dimensional data models, and build high-impact Power BI analytical dashboards.
+
+---
 
 ## 🛠 Technical Arsenal
-* **Backend:** Python (FastAPI, SQLModel, SQLAlchemy), REST APIs
-* **Data & Databases:** PostgreSQL, MS SQL Server, Vector Databases (`pgvector`)
-* **Infrastructure & Tools:** Docker, Git, Linux, CI/CD
-* **Academic/Analytical:** Data Science (MSc), Advanced Data Analysis (Pandas)
 
-## 📂 Featured Engineering Projects
-Looking for actual source code and system architecture? Please visit my core backend repositories:
-* [AI-Driven Metadata Catalog](https://github.com/bartosz-wawrzyk) — Enterprise-grade metadata extraction and semantic search system.
-* [Domator - Home Financial Engine](https://github.com/bartosz-wawrzyk/domator-backend) — High-performance backend analytical engine built with FastAPI.
-* [Wedding planner](https://github.com/bartosz-wawrzyk/wedding-planner) — Multi-tenant wedding planning platform featuring automated guest CRM and real-time financial ledger tracking.
+| Domain | Key Technologies & Methodologies |
+| :--- | :--- |
+| **Database Engineering** | MS SQL Server, PostgreSQL, T-SQL, PL/pgSQL, Stored Procedures, Triggers, Execution Plans, Index Tuning |
+| **BI & Data Analytics** | Power BI, DAX, Power Query (M), Dimensional Data Modeling (Star/Snowflake), Financial & KPI Reporting |
+| **ETL & Data Pipelines** | ETL/ELT Architecture, Data Validation, Relational Integrity, Automated Scripting (Python, Bash) |
+| **Scripting & Analytics** | Python (Pandas, NumPy - Analytical Data Processing), Academic Background in Data Science (MSc) |
+| **Tools & Infrastructure** | SSMS, pgAdmin, MS SQL Server Administration, Git, Linux |
+
+---
+
+## 📂 Featured Data & Database Projects
+
+Explore production-ready SQL scripts, data modeling architectures, and analytical dashboards across my primary repositories:
+
+* 📊 **[Domator - Analytical Financial Engine](https://github.com/bartosz-wawrzyk/domator-backend)**  
+  *High-performance financial data engine featuring automated transactional ledger aggregation, relational data validation, and custom analytical data views.*
+
+* 👰 **[Wedding Planner - Multi-Tenant Ledger & CRM](https://github.com/bartosz-wawrzyk/wedding-planner)**  
+  *Relational data store featuring automated budgeting modules, real-time balance calculations, and multi-tenant guest tracking.*

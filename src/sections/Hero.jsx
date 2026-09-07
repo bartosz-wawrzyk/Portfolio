@@ -1,37 +1,81 @@
+import React from "react";
 import styled from "styled-components";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
+const HERO_CONTENT = {
+  headline: "Implementation Specialist & SQL Engineer",
+  subHeadline: (
+    <>
+      I bridge the gap between enterprise software implementation and deep relational database engineering. 
+      With 3 years of hands on experience in MS SQL Server, PostgreSQL, and system integration combined 
+      with an MSc in Data Science. I specialize in building robust SQL logic and transforming enterprise data 
+      into reliable analytical insights.
+    </>
+  ),
+  ctaText: "View My Projects",
+};
+
+const SOCIAL_LINKS = [
+  {
+    id: "github",
+    url: "https://github.com/bartosz-wawrzyk",
+    ariaLabel: "GitHub Profile",
+    icon: <FaGithub size={24} />,
+  },
+  {
+    id: "linkedin",
+    url: "https://linkedin.com/in/bartosz-wawrzyk",
+    ariaLabel: "LinkedIn Profile",
+    icon: <FaLinkedin size={24} />,
+  },
+];
+
+const scrollToSection = (id) => {
+  try {
+    const el = document.getElementById(id);
+    if (!el) {
+      console.warn(`[Scroll Utility] Target element with ID '${id}' not found in DOM.`);
+      return;
+    }
+    const NAV_HEIGHT = 64;
+    window.scrollTo({
+      top: el.offsetTop - NAV_HEIGHT,
+      behavior: "smooth",
+    });
+  } catch (error) {
+    console.error("[Scroll Utility] Execution failed:", error);
+  }
+};
+
 const Hero = () => {
+  const handleCTAClick = () => scrollToSection("projects");
+
   return (
     <Section id="hero">
       <Content>
-        <Headline>Data &amp; Backend Engineer | AI Integration Specialist</Headline>
+        <Headline>{HERO_CONTENT.headline}</Headline>
+        
         <SubHeadline>
-          I specialize in data engineering, relational database optimization (PostgreSQL, MS SQL), 
-          and building high-performance data pipelines in Python. Leveraging my background in Data Science, 
-          I integrate <strong>LLM models</strong> and architect robust <strong>Retrieval-Augmented Generation (RAG)</strong> systems.
+          {HERO_CONTENT.subHeadline}
         </SubHeadline>
+        
         <CTAContainer>
-          <CTAButton onClick={() => scrollToSection("projects")}>
-            View My Projects
+          <CTAButton onClick={handleCTAClick} aria-label="Navigate to projects section">
+            {HERO_CONTENT.ctaText}
           </CTAButton>
+          
           <Icons>
-            <a
-              href="https://github.com/bartosz-wawrzyk"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-            >
-              <FaGithub size={24} />
-            </a>
-            <a
-              href="https://linkedin.com/in/bartosz-wawrzyk"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-            >
-              <FaLinkedin size={24} />
-            </a>
+            {SOCIAL_LINKS.map(({ id, url, ariaLabel, icon }) => (
+              <a
+                key={id}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={ariaLabel}
+              >
+                {icon}
+              </a>
+            ))}
           </Icons>
         </CTAContainer>
       </Content>
@@ -39,15 +83,7 @@ const Hero = () => {
   );
 };
 
-const scrollToSection = (id) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const NAV_HEIGHT = 64;
-  window.scrollTo({
-    top: el.offsetTop - NAV_HEIGHT,
-    behavior: "smooth",
-  });
-};
+export default Hero;
 
 /* =========================
    Styled Components
@@ -63,24 +99,19 @@ const Section = styled.section`
 `;
 
 const Content = styled.div`
-  /* Poszerzenie kontenera, aby dać odpowiedni bufor dla jednoliniowego tekstu */
   max-width: 900px;
   text-align: center;
 `;
 
 const Headline = styled.h1`
-  /* Clamp zapewnia płynne skalowanie fontu: min 1.8rem, preferowane 2.2vw, max 2.3rem */
   font-size: clamp(1.8rem, 2.2vw, 2.3rem);
   font-weight: 700;
   margin-bottom: 1rem;
   font-family: ${({ theme }) => theme.fonts.main};
   color: ${({ theme }) => theme.colors.textPrimary};
-  
-  /* Wymuszenie braku zawijania tekstu na ekranach desktopowych */
   white-space: nowrap;
 
   @media (max-width: 768px) {
-    /* Przywrócenie domyślnego zawijania na urządzeniach mobilnych z uwagi na czytelność (a11y) */
     white-space: normal;
     font-size: 1.6rem;
   }
@@ -118,10 +149,15 @@ const CTAButton = styled.button`
   font-weight: 600;
   cursor: pointer;
   border-radius: 6px;
-  transition: background 0.2s;
+  transition: background 0.2s ease-in-out;
 
   &:hover {
     background-color: #3b78d8;
+  }
+  
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.textPrimary};
+    outline-offset: 2px;
   }
 `;
 
@@ -131,12 +167,20 @@ const Icons = styled.div`
 
   a {
     color: ${({ theme }) => theme.colors.textPrimary};
-    transition: color 0.2s;
+    transition: color 0.2s ease-in-out, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     &:hover {
       color: ${({ theme }) => theme.colors.accent};
+      transform: scale(1.1);
+    }
+    
+    &:focus-visible {
+      outline: 2px solid ${({ theme }) => theme.colors.accent};
+      outline-offset: 4px;
+      border-radius: 4px;
     }
   }
 `;
-
-export default Hero;
