@@ -1,96 +1,53 @@
 import styled from "styled-components";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
+import { useLocale } from "../context/locale";
+import { UI } from "../content/ui";
+import { profile } from "../content/profile";
+import Section from "../components/Section";
+import { ButtonLink } from "../components/primitives";
 
 const Contact = () => {
+  const { t } = useLocale();
   return (
-    <Section id="contact">
-      <SectionTitle>Contact</SectionTitle>
-      <Content>
-        <Paragraph>
-          You can reach me via email:{" "}
-          <Email href="mailto:bartoszwawrzyk888@gmail.com">bartoszwawrzyk888@gmail.com</Email>
-        </Paragraph>
-        <Socials>
-          <SocialLink href="https://github.com/bartosz-wawrzyk" target="_blank" rel="noopener noreferrer">
-            <FaGithub /> GitHub
-          </SocialLink>
-          <SocialLink href="https://www.linkedin.com/in/bartosz-wawrzyk/" target="_blank" rel="noopener noreferrer">
-            <FaLinkedin /> LinkedIn
-          </SocialLink>
-        </Socials>
-      </Content>
-      <FooterNote>
-        Built with <strong>React & Vite</strong>. Deployed on GitHub Pages.
-      </FooterNote>
+    <Section id="contact" title={t(UI.contact.title)}>
+      <Desc>{t(UI.contact.desc)}</Desc>
+      <Actions>
+        <ButtonLink href={`mailto:${profile.email}`} $variant="primary"><FaEnvelope aria-hidden="true" /> {profile.email}</ButtonLink>
+        <ButtonLink href={profile.github} target="_blank" rel="noopener noreferrer" $variant="secondary"><FaGithub aria-hidden="true" /> GitHub</ButtonLink>
+        {profile.linkedin && (
+          <ButtonLink href={profile.linkedin} target="_blank" rel="noopener noreferrer" $variant="secondary"><FaLinkedin aria-hidden="true" /> LinkedIn</ButtonLink>
+        )}
+      </Actions>
+      <Details>
+        <dt>{t(UI.contact.location)}</dt>
+        <dd>{profile.location}</dd>
+        <dt>{t(UI.contact.workModel)}</dt>
+        <dd>{t(UI.contact.workModelValue)}</dd>
+      </Details>
     </Section>
   );
 };
 
 export default Contact;
 
-/* =========================
-   Styled Components
-   ========================= */
-
-const Section = styled.section`
-  min-height: 60vh;
-  padding: 4rem 2rem;
-  background-color: ${({ theme }) => theme.colors.surface};
+const Desc = styled.p`
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 1.05rem;
 `;
 
-const SectionTitle = styled.h2`
-  text-align: center;
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  color: ${({ theme }) => theme.colors.textPrimary};
-`;
-
-const Content = styled.div`
-  text-align: center;
+const Actions = styled.div`
+  margin-top: 2rem;
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 `;
 
-const Paragraph = styled.p`
-  color: ${({ theme }) => theme.colors.textSecondary};
-  font-size: 1rem;
-`;
-
-const Email = styled.a`
-  color: ${({ theme }) => theme.colors.accent};
-  text-decoration: none;
-  font-weight: 600;
-
-  &:hover {
-    text-decoration: underline;
-  }
-`;
-
-const Socials = styled.div`
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  margin-top: 1rem;
-`;
-
-const SocialLink = styled.a`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: ${({ theme }) => theme.colors.accent};
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.2s;
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.textPrimary};
-  }
-`;
-
-const FooterNote = styled.p`
-  text-align: center;
-  margin-top: 3rem;
-  font-size: 0.85rem;
-  color: ${({ theme }) => theme.colors.textSecondary};
+const Details = styled.dl`
+  margin: 2.5rem 0 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+  dt { color: var(--text-muted); }
+  dd { margin: 0; font-weight: 500; }
 `;

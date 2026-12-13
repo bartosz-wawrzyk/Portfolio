@@ -1,141 +1,176 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styled from "styled-components";
+import { FaBars, FaTimes, FaGithub, FaSun, FaMoon } from "react-icons/fa";
 import { useScrollSpy } from "../hooks/useScrollSpy";
-import { FaBars, FaTimes } from "react-icons/fa";
+import { useTheme } from "../hooks/useTheme";
+import { useLocale } from "../context/locale";
+import { UI } from "../content/ui";
+import { profile } from "../content/profile";
+import { Container } from "./primitives";
 
 const NAV_HEIGHT = 64;
-
-const sections = [
-  { id: "hero", label: "Home" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
-];
+export const SECTION_IDS = ["hero", "about", "experience", "projects", "skills", "education", "contact"];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const activeSection = useScrollSpy(
-    sections.map((s) => s.id),
-    NAV_HEIGHT
-  );
+  const { lang, setLang, t } = useLocale();
+  const { theme, toggle } = useTheme();
+  const active = useScrollSpy(SECTION_IDS, NAV_HEIGHT);
 
-  const handleScrollTo = (id) => {
-    const element = document.getElementById(id);
-    if (!element) return;
-
-    setIsOpen(false);
-    window.scrollTo({
-      top: element.offsetTop - NAV_HEIGHT,
-      behavior: "smooth",
-    });
-  };
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => e.key === "Escape" && setIsOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   return (
-    <Nav>
-      <Logo>[B.W]</Logo>
-      <Hamburger onClick={() => setIsOpen(!isOpen)}>
-        {isOpen ? <FaTimes /> : <FaBars />}
-      </Hamburger>
-      <Overlay $isOpen={isOpen} onClick={() => setIsOpen(false)} />
-      <NavList $isOpen={isOpen}>
-        {sections.map(({ id, label }) => (
-          <NavItem
-            key={id}
-            $active={activeSection === id}
-            onClick={() => handleScrollTo(id)}
-          >
-            {label}
-          </NavItem>
-        ))}
-      </NavList>
-    </Nav>
+    <Header>
+      <Bar>
+        <Brand href="#hero" onClick={() => setIsOpen(false)}>[B.W]</Brand>
+
+        <Nav aria-label={t(UI.a11y.mainNav)}>
+          <List id="main-menu" $open={isOpen}>
+            {SECTION_IDS.map((id) => (
+              <li key={id}>
+                <NavLink href={`#${id}`} $active={active === id} aria-current={active === id ? "true" : undefined} onClick={() => setIsOpen(false)}>
+                  {t(UI.nav[id])}
+                </NavLink>
+              </li>
+            ))}
+          </List>
+        </Nav>
+
+        <Actions>
+          <IconBtn as="a" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t(UI.a11y.github)}>
+            <FaGithub />
+          </IconBtn>
+          <TextBtn type="button" onClick={() => setLang(lang === "en" ? "pl" : "en")} aria-label={t(UI.a11y.switchLang)} lang={lang === "en" ? "pl" : "en"}>
+            {lang === "en" ? "PL" : "EN"}
+          </TextBtn>
+          <IconBtn type="button" onClick={toggle} aria-label={t(UI.a11y.switchTheme)}>
+            {theme === "dark" ? <FaSun /> : <FaMoon />}
+          </IconBtn>
+          <Hamburger type="button" onClick={() => setIsOpen((o) => !o)} aria-expanded={isOpen} aria-controls="main-menu" aria-label={t(UI.a11y.menu)}>
+            {isOpen ? <FaTimes /> : <FaBars />}
+          </Hamburger>
+        </Actions>
+      </Bar>
+    </Header>
   );
 };
 
-/* =========================
-   Styled Components
-   ========================= */
-const Nav = styled.nav`
+export default Navbar;
+
+const Header = styled.header`
   position: sticky;
   top: 0;
-  height: 64px;
-  background: ${({ theme }) => theme.colors.surface};
+  z-index: 100;
+  height: var(--nav-h);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+`;
+
+const Bar = styled(Container)`
+  height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 2rem;
-  z-index: 1000;
-`;
-
-const Logo = styled.div`
-  font-weight: 700;
-  font-family: ${({ theme }) => theme.fonts.mono};
-`;
-
-const Hamburger = styled.div`
-  display: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: ${({ theme }) => theme.colors.textPrimary};
-  z-index: 1001;
-
-  @media (max-width: 768px) {
-    display: block;
-  }
-`;
-
-const Overlay = styled.div`
-  display: none;
-
-  @media (max-width: 768px) {
-    display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.5);
-    opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
-    visibility: ${({ $isOpen }) => ($isOpen ? "visible" : "hidden")};
-    transition: opacity 0.3s ease-in-out;
-    z-index: 998;
-  }
-`;
-
-const NavList = styled.ul`
-  display: flex;
   gap: 1.5rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+`;
 
-  @media (max-width: 768px) {
-    flex-direction: column;
+const Brand = styled.a`
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--accent);
+`;
+
+const Nav = styled.nav`
+  margin-left: auto;
+`;
+
+const List = styled.ul`
+  display: flex;
+  gap: 0.25rem;
+
+  @media (max-width: 860px) {
     position: absolute;
-    top: 0;
+    top: 100%;
     left: 0;
-    width: 100%;
-    background: ${({ theme }) => theme.colors.surface};
-    padding: 80px 2rem 2rem 2rem;
-    gap: 2rem;
-    z-index: 999;
-
-    transition: transform 0.3s ease-in-out;
-    transform: ${({ $isOpen }) => ($isOpen ? "translateY(0)" : "translateY(-100%)")};
-    border-bottom: 1px solid ${({ theme }) => theme.colors.background};
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1.5rem 1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    /* visibility removes closed menu items from the tab order */
+    visibility: ${({ $open }) => ($open ? "visible" : "hidden")};
+    opacity: ${({ $open }) => ($open ? 1 : 0)};
+    transition: opacity 0.2s, visibility 0.2s;
   }
 `;
 
-const NavItem = styled.li`
+const NavLink = styled.a`
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: ${({ $active }) => ($active ? "var(--accent)" : "var(--text-muted)")};
+  transition: color 0.2s;
+
+  &:hover { color: var(--text); }
+
+  @media (max-width: 860px) {
+    padding: 0.85rem 0;
+    font-size: 1rem;
+  }
+`;
+
+const Actions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  @media (max-width: 860px) {
+    margin-left: auto;
+  }
+`;
+
+const iconBtnBase = `
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-muted);
   cursor: pointer;
-  color: ${({ $active, theme }) =>
-    $active ? theme.colors.accent : theme.colors.textSecondary};
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.textPrimary};
-  }
+  text-decoration: none;
+  transition: color 0.2s;
+  &:hover { color: var(--text); }
 `;
 
-export default Navbar;
+const IconBtn = styled.button`
+  ${iconBtnBase}
+  font-size: 1.1rem;
+`;
+
+const TextBtn = styled.button`
+  ${iconBtnBase}
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-size: 0.85rem;
+  font-weight: 600;
+`;
+
+const Hamburger = styled(IconBtn)`
+  display: none;
+  @media (max-width: 860px) {
+    display: inline-flex;
+  }
+`;

@@ -1,13 +1,17 @@
+// All colors are CSS variables (defined in GlobalStyle) so light/dark switching needs no re-render of styled-components.
 export const theme = {
   colors: {
-    background: "#0d1117",
-    surface: "#161b22",
-    textPrimary: "#e6edf3",
-    textSecondary: "#8b949e",
-    accent: "#58a6ff",
+    background: "var(--bg)",
+    surface: "var(--surface)",
+    border: "var(--border)",
+    textPrimary: "var(--text)",
+    textSecondary: "var(--text-muted)",
+    accent: "var(--accent)",
+    accent2: "var(--accent-2)",
+    onAccent: "var(--on-accent)",
   },
   fonts: {
-    main: "'Inter', sans-serif",
-    mono: "'Roboto Mono', monospace",
+    main: "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    mono: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace",
   },
 };

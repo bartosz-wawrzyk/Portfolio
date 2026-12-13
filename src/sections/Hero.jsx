@@ -1,186 +1,136 @@
-import React from "react";
 import styled from "styled-components";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-
-const HERO_CONTENT = {
-  headline: "Implementation Specialist & SQL Engineer",
-  subHeadline: (
-    <>
-      I bridge the gap between enterprise software implementation and deep relational database engineering. 
-      With 3 years of hands on experience in MS SQL Server, PostgreSQL, and system integration combined 
-      with an MSc in Data Science. I specialize in building robust SQL logic and transforming enterprise data 
-      into reliable analytical insights.
-    </>
-  ),
-  ctaText: "View My Projects",
-};
-
-const SOCIAL_LINKS = [
-  {
-    id: "github",
-    url: "https://github.com/bartosz-wawrzyk",
-    ariaLabel: "GitHub Profile",
-    icon: <FaGithub size={24} />,
-  },
-  {
-    id: "linkedin",
-    url: "https://linkedin.com/in/bartosz-wawrzyk",
-    ariaLabel: "LinkedIn Profile",
-    icon: <FaLinkedin size={24} />,
-  },
-];
-
-const scrollToSection = (id) => {
-  try {
-    const el = document.getElementById(id);
-    if (!el) {
-      console.warn(`[Scroll Utility] Target element with ID '${id}' not found in DOM.`);
-      return;
-    }
-    const NAV_HEIGHT = 64;
-    window.scrollTo({
-      top: el.offsetTop - NAV_HEIGHT,
-      behavior: "smooth",
-    });
-  } catch (error) {
-    console.error("[Scroll Utility] Execution failed:", error);
-  }
-};
+import { useLocale } from "../context/locale";
+import { UI } from "../content/ui";
+import { profile, yearsOfExperience, yearsLabel } from "../content/profile";
+import { ButtonLink, Container } from "../components/primitives";
+import DataFlowDiagram from "../components/DataFlowDiagram";
 
 const Hero = () => {
-  const handleCTAClick = () => scrollToSection("projects");
+  const { t, lang } = useLocale();
+  const description = t(UI.hero.desc).replace("{years}", yearsLabel(yearsOfExperience(), lang));
 
   return (
-    <Section id="hero">
-      <Content>
-        <Headline>{HERO_CONTENT.headline}</Headline>
-        
-        <SubHeadline>
-          {HERO_CONTENT.subHeadline}
-        </SubHeadline>
-        
-        <CTAContainer>
-          <CTAButton onClick={handleCTAClick} aria-label="Navigate to projects section">
-            {HERO_CONTENT.ctaText}
-          </CTAButton>
-          
-          <Icons>
-            {SOCIAL_LINKS.map(({ id, url, ariaLabel, icon }) => (
-              <a
-                key={id}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={ariaLabel}
-              >
-                {icon}
-              </a>
-            ))}
-          </Icons>
-        </CTAContainer>
-      </Content>
-    </Section>
+    <Wrap id="hero" aria-labelledby="hero-title">
+      <Container>
+        <Grid>
+          <div>
+            <Eyebrow>{UI.hero.eyebrow}</Eyebrow>
+            <Name id="hero-title">{profile.name}</Name>
+            <Subtitle>{profile.title}</Subtitle>
+            <Tagline>{t(UI.hero.tagline)}</Tagline>
+            <Description>{description}</Description>
+            <Actions>
+              <ButtonLink href="#projects" $variant="primary">{t(UI.hero.ctaProjects)}</ButtonLink>
+              <ButtonLink href="#contact" $variant="secondary">{t(UI.hero.ctaContact)}</ButtonLink>
+            </Actions>
+          </div>
+          <DataFlowDiagram />
+        </Grid>
+
+        <Stats>
+          {UI.stats.map((s) => (
+            <Stat key={s.label.en}>
+              <StatLabel>{t(s.label)}</StatLabel>
+              <StatValue>{t(s.value)}</StatValue>
+            </Stat>
+          ))}
+        </Stats>
+      </Container>
+    </Wrap>
   );
 };
 
 export default Hero;
 
-/* =========================
-   Styled Components
-   ========================= */
+const Wrap = styled.section`
+  padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 4.5rem);
+`;
 
-const Section = styled.section`
-  min-height: 100vh;
-  display: flex;
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
-  justify-content: center;
-  padding: 0 2rem;
-  background-color: ${({ theme }) => theme.colors.background};
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
-const Content = styled.div`
-  max-width: 900px;
-  text-align: center;
-`;
-
-const Headline = styled.h1`
-  font-size: clamp(1.8rem, 2.2vw, 2.3rem);
-  font-weight: 700;
+const Eyebrow = styled.p`
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
   margin-bottom: 1rem;
-  font-family: ${({ theme }) => theme.fonts.main};
-  color: ${({ theme }) => theme.colors.textPrimary};
-  white-space: nowrap;
-
-  @media (max-width: 768px) {
-    white-space: normal;
-    font-size: 1.6rem;
-  }
 `;
 
-const SubHeadline = styled.p`
-  font-size: 1.1rem;
-  line-height: 1.6;
-  margin-bottom: 2rem;
-  color: ${({ theme }) => theme.colors.textSecondary};
-
-  strong {
-    color: ${({ theme }) => theme.colors.textPrimary};
-    font-weight: 600;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 1rem;
-  }
+const Name = styled.h1`
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 `;
 
-const CTAContainer = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
+const Subtitle = styled.p`
+  margin-top: 0.75rem;
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+  color: var(--accent-2);
 `;
 
-const CTAButton = styled.button`
-  background-color: ${({ theme }) => theme.colors.accent};
-  border: none;
-  padding: 0.75rem 1.5rem;
-  color: #0d1117;
+const Tagline = styled.p`
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  cursor: pointer;
-  border-radius: 6px;
-  transition: background 0.2s ease-in-out;
+  line-height: 1.35;
+  max-width: 34ch;
+`;
 
-  &:hover {
-    background-color: #3b78d8;
-  }
-  
-  &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.textPrimary};
-    outline-offset: 2px;
+const Description = styled.p`
+  margin-top: 1rem;
+  color: var(--text-muted);
+  max-width: 62ch;
+`;
+
+const Actions = styled.div`
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+`;
+
+const Stats = styled.ul`
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 `;
 
-const Icons = styled.div`
-  display: flex;
-  gap: 1rem;
+const Stat = styled.li`
+  padding: 1.1rem 1.25rem;
+  border-right: 1px solid var(--border);
 
-  a {
-    color: ${({ theme }) => theme.colors.textPrimary};
-    transition: color 0.2s ease-in-out, transform 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  &:last-child { border-right: none; }
 
-    &:hover {
-      color: ${({ theme }) => theme.colors.accent};
-      transform: scale(1.1);
-    }
-    
-    &:focus-visible {
-      outline: 2px solid ${({ theme }) => theme.colors.accent};
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
+  @media (max-width: 900px) {
+    &:nth-child(2n) { border-right: none; }
+    &:nth-child(-n + 2) { border-bottom: 1px solid var(--border); }
   }
+`;
+
+const StatLabel = styled.p`
+  font-size: 0.8rem;
+  color: var(--text-muted);
+`;
+
+const StatValue = styled.p`
+  font-weight: 600;
+  font-size: 1.05rem;
 `;
