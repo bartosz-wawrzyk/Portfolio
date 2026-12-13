@@ -7,8 +7,6 @@
  
 Personal portfolio of an IT Specialist with commercial experience in SQL reporting, business applications and data validation, and a master's degree in Data Science. The site presents my work as three separate tracks: **commercial experience**, **academic background** and **personal projects**, so it is always clear where each skill comes from.
  
-**Live:** <https://bartosz-wawrzyk.github.io/Portfolio/>
- 
 ## About me
  
 - Since 2023: IT Implementation Specialist in the HR and payroll domain (T-SQL, Microsoft SQL Server, reporting, data validation, functional testing).
@@ -74,21 +72,6 @@ The site is built and published by a GitHub Actions workflow on push to the main
 **Add a language string:** use `{ en: "...", pl: "..." }` and render it with `t(...)` from `useLocale()`.
  
 **Show LinkedIn:** set `linkedin` in `src/content/profile.js`. The link then appears in Contact and Footer.
- 
-## Content rules
- 
-- No invented numbers, results or certificates.
-- Private projects are never presented as commercial work.
-- No client or employer data.
- 
-## Planned projects (not published yet)
- 
-Hidden in the code until they exist:
- 
-- HR & Payroll Analytics (SQL, Power BI, Python, synthetic data)
-- Automated Data Pipeline (Python, PostgreSQL, Docker)
-- Predictive Analytics (Python, Pandas, Scikit-learn)
-- Analytics Engineering Project (SQL, dbt, PostgreSQL)
  
 ## Contact
  
